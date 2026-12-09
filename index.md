@@ -7,6 +7,7 @@ The goal of turfmapper is to plot species \* time turf maps.
 You can install `turfmapper` from [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("remotes")
 remotes::install_github("Between-the-Fjords/turfmapper")
 ```
@@ -18,6 +19,7 @@ the turf level, and presence-absence at the subturf level. It can also
 plot data when there are no subturf level data.
 
 ``` r
+
 library(turfmapper)
 library("tidyverse")
 
@@ -39,6 +41,7 @@ grid <- make_grid(ncol = 4)
 This function will plot the data from one turf over time.
 
 ``` r
+
 heath_long |>
   filter(plot == "10.1.") |>
   make_turf_plot(

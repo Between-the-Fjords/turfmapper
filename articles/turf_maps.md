@@ -21,6 +21,7 @@ how climate and land-use change affects biodiversity and natural
 resources in Norwegian coastal heathlands.
 
 ``` r
+
 # load packages
 library("turfmapper")
 library("dplyr")
@@ -33,6 +34,7 @@ presence/absence is recorded on a 4 x 4 sub-turf grid and reported in
 columns freq1–freq16. A sample of the data is included in the package
 
 ``` r
+
 data(heath)
 
 heath |>
@@ -58,6 +60,7 @@ for more about
 [`pivot_longer()`](https://tidyr.tidyverse.org/reference/pivot_longer.html)).
 
 ``` r
+
 heath_long <- heath |>
   pivot_longer(
     cols = matches("^freq\\d+$"), # subplot presence-absence columns
@@ -89,6 +92,7 @@ with
 [`make_grid()`](https://between-the-fjords.github.io/turfmapper/reference/make_grid.md).
 
 ``` r
+
 grid <- make_grid(ncol = 4)
 plot_subturf_grid(grid_long = grid)
 ```
@@ -101,6 +105,7 @@ anonymous function so that the site and plot name can be added as a
 title.
 
 ``` r
+
 heath_long |>
   filter(plot == "10.1.") |>
   make_turf_plot(
@@ -124,6 +129,7 @@ just don’t set the `subturf` and `grid_long` arguments.
 
 ``` r
 
+
 make_turf_plot(
   data = heath,
   year = year,
@@ -145,6 +151,7 @@ iterate over the data using
 [`make_turf_plot()`](https://between-the-fjords.github.io/turfmapper/reference/make_turf_plot.md).
 
 ``` r
+
 x <- heath_long |>
   # sort
   arrange(site, plot) |>
